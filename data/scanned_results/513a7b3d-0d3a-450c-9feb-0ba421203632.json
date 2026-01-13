@@ -1,0 +1,184 @@
+{
+  "scan_id": "513a7b3d-0d3a-450c-9feb-0ba421203632",
+  "timestamp": "2026-01-11T19:41:27.755133",
+  "repository_path": "D:\\Downloads\\Project\\SecurityMongul\\PulledCode_temp\\513a7b3d-0d3a-450c-9feb-0ba421203632\\hospital_mock",
+  "sector_hint": "",
+  "plan_used": "basic",
+  "repository_info": {
+    "readme": "\"# hospital_mock\" \n",
+    "policies": {},
+    "dependencies": {
+      "requirements.txt": {
+        "language": "python",
+        "content": "flask\nflask-cors\nrequests\npython-dotenv\ntransformers\ntorch\npandas\nnumpy\npython-docx\npypandoc\ngitpython\ngoogle-generativeai\nbandit\npip-audit"
+      }
+    },
+    "documentation": {}
+  },
+  "findings": [
+    {
+      "shortform_keyword": "SENSITIVE-DATA-EXPOSURE-IN-ERROR",
+      "file_path": "app\\routes\\main.py",
+      "line_number": 37,
+      "severity": "LOW",
+      "context_snippet": "return jsonify({'status': 'error', 'message': str(e)}), 500",
+      "source": "regex",
+      "pattern_name": "verbose_error_message",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "SENSITIVE-DATA-EXPOSURE-IN-ERROR",
+      "file_path": "app\\routes\\main.py",
+      "line_number": 84,
+      "severity": "LOW",
+      "context_snippet": "return jsonify({'status': 'error', 'message': str(e)}), 500",
+      "source": "regex",
+      "pattern_name": "verbose_error_message",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "SENSITIVE-DATA-EXPOSURE-IN-ERROR",
+      "file_path": "app\\routes\\main.py",
+      "line_number": 104,
+      "severity": "LOW",
+      "context_snippet": "return jsonify({'status': 'error', 'message': str(e)}), 500",
+      "source": "regex",
+      "pattern_name": "verbose_error_message",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\analysis_service.py",
+      "line_number": 15,
+      "severity": "LOW",
+      "context_snippet": "self.data_dir = current_app.config['DATA_DIR']",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\analysis_service.py",
+      "line_number": 16,
+      "severity": "LOW",
+      "context_snippet": "self.plan = plan",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\analysis_service.py",
+      "line_number": 20,
+      "severity": "LOW",
+      "context_snippet": "self.codet5_analyzer = CodeT5Analyzer(config=config)",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\analysis_service.py",
+      "line_number": 21,
+      "severity": "LOW",
+      "context_snippet": "self.repo_extractor = RepoInfoExtractor()",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\github_service.py",
+      "line_number": 19,
+      "severity": "LOW",
+      "context_snippet": "self.pulled_code_dir = current_app.config['PULLED_CODE_DIR']",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\report_service.py",
+      "line_number": 10,
+      "severity": "LOW",
+      "context_snippet": "self.data_dir = current_app.config['DATA_DIR']",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\report_service.py",
+      "line_number": 11,
+      "severity": "LOW",
+      "context_snippet": "self.templates_dir = current_app.config['TEMPLATES_DIR']",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\report_service.py",
+      "line_number": 18,
+      "severity": "LOW",
+      "context_snippet": "self.model = genai.GenerativeModel('gemini-2.5-pro')",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\report_service.py",
+      "line_number": 22,
+      "severity": "LOW",
+      "context_snippet": "self.model = None",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    },
+    {
+      "shortform_keyword": "MONKEY-PATCHING",
+      "file_path": "app\\services\\report_service.py",
+      "line_number": 25,
+      "severity": "LOW",
+      "context_snippet": "self.model = None",
+      "source": "regex",
+      "pattern_name": "monkey_patching",
+      "confidence": "MEDIUM"
+    }
+  ],
+  "summary": {
+    "total_findings": 13,
+    "by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 13,
+      "INFO": 0
+    },
+    "analysis_time": 44.40810012817383
+  },
+  "risk_summary": "",
+  "metrics": {
+    "by_source": {
+      "regex": 13,
+      "ast": 0,
+      "external_tools": 0
+    },
+    "execution_times": {
+      "regex": 0.15763545036315918,
+      "ast": 0.061838626861572266,
+      "external_tools": 44.18847107887268
+    },
+    "llm_attack_chains": [],
+    "total_findings": 13,
+    "by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 13,
+      "INFO": 0
+    },
+    "total_time": 44.40810012817383
+  }
+}
